@@ -67,4 +67,13 @@ public class OutboxEvent extends BaseEntity implements Persistable<UUID> {
 
     @Column(name="next_attempt_at")
     private Instant nextAttemptAt;
+
+    @Column(name = "locked_by")
+    private String lockedBy;
+
+    @Column(name = "locked_until")
+    private Instant lockedUntil;
+
+    @Column(name = "claim_token")
+    private UUID claimToken;
 }
