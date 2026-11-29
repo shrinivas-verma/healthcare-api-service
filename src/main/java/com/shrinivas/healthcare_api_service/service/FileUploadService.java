@@ -172,7 +172,7 @@ public class FileUploadService {
             s3UploadCompleted = true;
 
             // 10. Update file and create job + outbox event
-            Instant uploadedAt = Instant.now();
+            Instant uploadedAt = now;
 
             FileUploadedEventPayload payload =
                     new FileUploadedEventPayload(
