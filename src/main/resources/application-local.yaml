@@ -2,35 +2,42 @@ spring:
   config:
     activate:
       on-profile: local
+
   kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
     producer:
-      bootstrap-servers: localhost:9092
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
       acks: all
-      retries: 10
 
       properties:
-        retry:
-          backoff:
-            ms: 1000
-        delivery:
-          timeout:
-            ms: 120000
-        linger:
-          ms: 0
-        request:
-          timeout:
-            ms: 30000
-        enable:
-          idempotence: true
-    topic:
-      name: healthcare.file-uploaded
-      partitions: 3
-      replicas: 1
-      min:
-        insync:
-          replicas: 1
+        "[enable.idempotence]": true
+        "[max.in.flight.requests.per.connection]": 5
+        "[retry.backoff.ms]": 1000
+        "[delivery.timeout.ms]": 120000
+        "[request.timeout.ms]": 30000
+        "[linger.ms]": 0
+        "[max.block.ms]": 10000
+        "[spring.json.add.type.headers]": false
+
+app:
+  kafka:
+    topics:
+      file-uploaded:
+        name: healthcare.file-uploaded
+        partitions: 3
+        replicas: 1
+        min-insync-replicas: 1
+
+  outbox:
+    publisher:
+      enabled: true
+      poll-interval-ms: 5000
+      batch-size: 5
+      lease-duration-seconds: 180
+      max-retries: 10
 
 logging:
   level:

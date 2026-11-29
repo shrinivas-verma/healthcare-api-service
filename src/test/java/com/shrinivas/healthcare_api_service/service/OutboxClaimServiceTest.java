@@ -22,7 +22,10 @@ import java.util.concurrent.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "app.outbox.publisher.enabled=false",
+        "spring.kafka.admin.auto-create=false"
+})
 @Testcontainers
 class OutboxClaimServiceTest {
 
