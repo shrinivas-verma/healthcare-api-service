@@ -37,7 +37,6 @@ public class FileEntity extends BaseAuditableEntity implements Persistable<UUID>
         this.newEntity = false;
     }
 
-
     @Column(name = "original_file_name", nullable = false)
     private String originalFileName;
 
