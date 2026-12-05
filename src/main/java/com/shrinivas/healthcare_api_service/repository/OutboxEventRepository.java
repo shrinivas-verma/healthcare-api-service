@@ -1,12 +1,16 @@
 package com.shrinivas.healthcare_api_service.repository;
 
+import com.shrinivas.healthcare_api_service.enums.OutboxEventStatus;
 import com.shrinivas.healthcare_api_service.model.OutboxEvent;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 
@@ -29,6 +33,20 @@ public interface OutboxEventRepository
             """, nativeQuery = true)
     List<OutboxEvent> findPendingEventsForUpdate(
             @Param("batchSize") int batchSize
+    );
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+        SELECT e
+        FROM OutboxEvent e
+        WHERE e.id = :eventId
+          AND e.claimToken = :claimToken
+          AND e.status = :status
+        """)
+    Optional<OutboxEvent> findClaimedEventForUpdate(
+            @Param("eventId") UUID eventId,
+            @Param("claimToken") UUID claimToken,
+            @Param("status") OutboxEventStatus status
     );
 }
 

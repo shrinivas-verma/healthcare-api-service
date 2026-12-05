@@ -36,8 +36,16 @@ app:
       enabled: true
       poll-interval-ms: 5000
       batch-size: 5
-      lease-duration-seconds: 180
+      lease-duration-seconds: 240
       max-retries: 10
+      initial-backoff-seconds: 5
+      max-backoff-seconds: 300
+
+
+      executor:
+        core-pool-size: 2
+        max-pool-size: 5
+        queue-capacity: 10
 
 logging:
   level:
